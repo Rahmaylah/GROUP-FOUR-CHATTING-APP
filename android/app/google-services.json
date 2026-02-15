@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "713863243519",
+    "project_id": "chats-app-group4",
+    "storage_bucket": "chats-app-group4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:713863243519:android:fd9cafe24d29ba75f94eca",
+        "android_client_info": {
+          "package_name": "com.company.chatsapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWJQyw10ZAEF2GzfsxVpkjbc3YyIsGbEw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:713863243519:android:bb5826cbf24c114ff94eca",
+        "android_client_info": {
+          "package_name": "com.example.chatapp4"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWJQyw10ZAEF2GzfsxVpkjbc3YyIsGbEw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
