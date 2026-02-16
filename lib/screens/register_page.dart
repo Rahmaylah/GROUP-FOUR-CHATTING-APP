@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({Key? key}) : super(key: key);
+  const RegisterPage({super.key});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -90,7 +90,12 @@ class _RegisterPageState extends State<RegisterPage> {
                   borderRadius: BorderRadius.circular(16.0),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(
+                        red: 0.0,
+                        green: 0.0,
+                        blue: 0.0,
+                        alpha: 0.1,
+                      ),
                       blurRadius: 10,
                       offset: const Offset(0, 5),
                     ),
@@ -113,10 +118,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       const SizedBox(height: 8),
                       const Text(
                         'Join our community',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
                       ),
                       const SizedBox(height: 24),
                       TextFormField(
@@ -127,10 +129,16 @@ class _RegisterPageState extends State<RegisterPage> {
                           border: OutlineInputBorder(),
                         ),
                         validator: (v) {
-                          if (v == null || v.trim().isEmpty) return 'Enter email';
-                          final emailRegex = RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$");
-                          if (!emailRegex.hasMatch(v.trim()))
+                          if (v == null || v.trim().isEmpty) {
+                            return 'Enter email';
+                          }
+                          
+                          final emailRegex = RegExp(
+                            r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+                          );
+                          if (!emailRegex.hasMatch(v.trim())) {
                             return 'Enter valid email';
+                          }
                           return null;
                         },
                       ),
@@ -143,20 +151,23 @@ class _RegisterPageState extends State<RegisterPage> {
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
-                              _obscure ? Icons.visibility : Icons.visibility_off,
+                              _obscure
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
                             ),
-                            onPressed: () => setState(() => _obscure = !_obscure),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
                           ),
                         ),
                         validator: (v) {
-                          if (v == null || v.isEmpty) return 'Enter password';
-                          if (v.length < 6)
+                          if (v == null || v.isEmpty) {
+                            return 'Enter password';
+                          }
+                          if (v.length < 6) {
                             return 'Password must be at least 6 characters';
+                          }
                           return null;
                         },
-                      ),
-                      const SizedBox(height: 20),
-                      SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
@@ -206,7 +217,7 @@ class _RegisterPageState extends State<RegisterPage> {
 }
 
 class SignInPage extends StatefulWidget {
-  const SignInPage({Key? key}) : super(key: key);
+  const SignInPage({super.key});
 
   @override
   State<SignInPage> createState() => _SignInPageState();
@@ -220,7 +231,9 @@ class _SignInPageState extends State<SignInPage> {
   bool _obscure = true;
 
   Future<void> _signIn() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
     setState(() => _loading = true);
     final email = _emailController.text.trim();
     final password = _passwordController.text;
@@ -230,54 +243,73 @@ class _SignInPageState extends State<SignInPage> {
         email: email,
         password: password,
       );
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => HomePage(user: cred.user!)),
       );
     } on FirebaseAuthException catch (e) {
       String msg = 'Sign-in failed';
-      if (e.code == 'user-not-found') msg = 'No user found for that email.';
-      if (e.code == 'wrong-password') msg = 'Wrong password provided.';
-      if (e.code == 'invalid-email') msg = 'The email address is not valid.';
-      if (e.code == 'user-disabled') msg = 'This user has been disabled.';
-      if (mounted)
+      if (e.code == 'user-not-found') {
+        msg = 'No user found for that email.';
+      }
+      if (e.code == 'wrong-password') {
+        msg = 'Wrong password provided.';
+      }
+      if (e.code == 'invalid-email') {
+        msg = 'The email address is not valid.';
+      }
+      if (e.code == 'user-disabled') {
+        msg = 'This user has been disabled.';
+      }
+      if (mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(msg)));
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text('Unexpected error')));
+      }
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() => _loading = false);
+      }
     }
   }
 
   Future<void> _sendPasswordReset(String email) async {
     try {
       await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Password reset email sent')),
         );
+      }
     } on FirebaseAuthException catch (e) {
       String msg = 'Failed to send reset email.';
-      if (e.code == 'user-not-found') msg = 'No user found for that email.';
-      if (mounted)
+      if (e.code == 'user-not-found') {
+        msg = 'No user found for that email.';
+      }
+      if (mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(msg)));
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text('Unexpected error')));
+      }
     }
   }
 
   void _showResetDialog() {
-    final TextEditingController _resetController = TextEditingController(
+    final TextEditingController resetController = TextEditingController(
       text: _emailController.text,
     );
     showDialog<void>(
@@ -285,7 +317,7 @@ class _SignInPageState extends State<SignInPage> {
       builder: (context) => AlertDialog(
         title: const Text('Reset password'),
         content: TextField(
-          controller: _resetController,
+          controller: resetController,
           keyboardType: TextInputType.emailAddress,
           decoration: const InputDecoration(labelText: 'Email'),
         ),
@@ -296,7 +328,7 @@ class _SignInPageState extends State<SignInPage> {
           ),
           TextButton(
             onPressed: () async {
-              final email = _resetController.text.trim();
+              final email = resetController.text.trim();
               if (email.isEmpty) {
                 ScaffoldMessenger.of(
                   context,
@@ -347,7 +379,12 @@ class _SignInPageState extends State<SignInPage> {
                   borderRadius: BorderRadius.circular(16.0),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(
+                        red: 0.0,
+                        green: 0.0,
+                        blue: 0.0,
+                        alpha: 0.1,
+                      ),
                       blurRadius: 10,
                       offset: const Offset(0, 5),
                     ),
@@ -370,10 +407,7 @@ class _SignInPageState extends State<SignInPage> {
                       const SizedBox(height: 8),
                       const Text(
                         'Sign in to your account',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
                       ),
                       const SizedBox(height: 24),
                       TextFormField(
@@ -384,8 +418,11 @@ class _SignInPageState extends State<SignInPage> {
                           border: OutlineInputBorder(),
                         ),
                         validator: (v) {
-                          if (v == null || v.trim().isEmpty) return 'Enter email';
-                          final emailRegex = RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+                          if (v == null || v.trim().isEmpty)
+                            return 'Enter email';
+                          final emailRegex = RegExp(
+                            r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+                          );
                           if (!emailRegex.hasMatch(v.trim()))
                             return 'Enter valid email';
                           return null;
@@ -400,9 +437,12 @@ class _SignInPageState extends State<SignInPage> {
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
-                              _obscure ? Icons.visibility : Icons.visibility_off,
+                              _obscure
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
                             ),
-                            onPressed: () => setState(() => _obscure = !_obscure),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
                           ),
                         ),
                         validator: (v) {
@@ -469,7 +509,7 @@ class _SignInPageState extends State<SignInPage> {
 
 class HomePage extends StatelessWidget {
   final User user;
-  const HomePage({Key? key, required this.user}) : super(key: key);
+  const HomePage({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -508,7 +548,12 @@ class HomePage extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.0),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(
+                    red: 0.0,
+                    green: 0.0,
+                    blue: 0.0,
+                    alpha: 0.1,
+                  ),
                   blurRadius: 10,
                   offset: const Offset(0, 5),
                 ),
